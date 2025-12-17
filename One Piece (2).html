@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>One Piece Fan Club</title>
+    <link rel="stylesheet" href="опрос.html">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(180deg, #020617, #020b2d);
+            color: #e0f2fe;
+        }
+
+        header {
+            background: linear-gradient(90deg, #020617, #0b3c5d);
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #0ea5e9;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #bae6fd;
+            text-decoration: none;
+            font-size: 15px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #38bdf8;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e0f2fe;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        section {
+            padding: 50px 80px;
+        }
+
+        h2 {
+            color: #7dd3fc;
+            font-weight: 700;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #e0f2fe;
+        }
+
+        /* ===== блоки ===== */
+        .main-table td,
+        .card {
+            background: rgba(2, 23, 71, 0.6);
+            backdrop-filter: blur(6px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(14, 165, 233, 0.25);
+        }
+
+        /* ===== Баннер ===== */
+        .hero {
+            background: linear-gradient(rgba(2, 6, 23, 0.6), rgba(2, 6, 23, 0.6)),
+                url('https://i.imgur.com/4M34hi2.jpg') center/cover no-repeat;
+            border-radius: 24px;
+            padding: 70px;
+        }
+
+        /* ===== Слайдер ===== */
+        #slider {
+            width: 520px;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 22px;
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.4);
+        }
+
+        #slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        /* ===== Таблица ===== */
+        .char-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: rgba(2, 23, 71, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .char-table tr:hover {
+            background: rgba(56, 189, 248, 0.15);
+            transition: 0.3s;
+        }
+
+        .char-table td {
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+
+        /* ===== Кнопки ===== */
+        button {
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            border: none;
+            padding: 12px 22px;
+            border-radius: 16px;
+            color: #020617;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.6);
+        }
+
+        @media(max-width:768px) {
+            section {
+                padding: 30px
+            }
+
+            nav ul {
+                gap: 15px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <a name="home"></a>
+
+    <header>
+        <canvas id="logo" width="180" height="60"></canvas>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О фан-клубе</a></li>
+                <li><a href="#crew">Мугивары</a></li>
+                <li><a href="#ships">Корабли</a></li>
+                <li><a href="#arcs">Арки</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#music">Музыка</a></li>
+
+            </ul>
+            </li>
+            <li><a href="#settings">Настройки</a></li>
+            </ul>
+        </nav>
+        <script>
+            document.querySelectorAll('nav li').forEach(li => {
+                li.onmouseenter = () => { const u = li.querySelector('ul'); if (u) u.style.display = 'block' };
+                li.onmouseleave = () => { const u = li.querySelector('ul'); if (u) u.style.display = 'none' };
+            });
+        </script>
+    </header>
+
+    <!-- ===== ГЛАВНАЯ СТРАНИЦА ===== -->
+    <section>
+        <div
+            style="background:url('https://4kwallpapers.com/images/wallpapers/one-piece-monkey-d-5120x2880-16927.jpg') center/cover no-repeat; border-radius:22px; padding:60px; box-shadow:0 30px 60px rgba(0,0,0,0.6)">
+            <h2 style="font-size:32px">One Piece Fan Club</h2>
+            <p id="introText" style="max-width:600px">Добро пожаловать в фан-клуб легендарного аниме One Piece. Здесь
+                собраны персонажи, галерея и атмосфера настоящего пиратского приключения.</p>
+            <button onclick="changeText()">Вперед!</button>
+        </div>
+    </section>
+
+
+    <a name="crew"></a>
+    <section>
+        <h2>Команда Соломенной Шляпы (Мугивары)</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px">
+            <div class="card"><img
+                    src="https://4kwallpapers.com/images/wallpapers/laughing-monkey-d-2560x1440-15621.jpg"
+                    style="width:100%">
+                <h3>Монки D. Луффи</h3>
+                <p>Капитан</p>
+            </div>
+            <div class="card"><img src="https://4kwallpapers.com/images/walls/thumbs/18358.jpg" style="width:100%">
+                <h3>Ророноа Зоро</h3>
+                <p>Мечник</p>
+            </div>
+            <div class="card"><img src="https://wallpaper.dog/large/20479467.jpg" style="width:100%">
+                <h3>Нами</h3>
+                <p>Навигатор</p>
+            </div>
+            <div class="card"><img src="https://wallpaper.dog/large/20642813.jpg" style="width:100%">
+                <h3>Усопп</h3>
+                <p>Снайпер</p>
+            </div>
+            <div class="card"><img src="https://wallpaper.dog/large/20522482.jpg" style="width:100%">
+                <h3>Санджи</h3>
+                <p>Повар</p>
+            </div>
+            <div class="card"><img src="https://wallpaper.dog/large/20657343.jpg" style="width:100%">
+                <h3>Тони Тони Чоппер</h3>
+                <p>Доктор</p>
+            </div>
+            <div class="card"><img src="https://wallpaper.dog/large/20520021.jpg" style="width:100%">
+                <h3>Нико Робин</h3>
+                <p>Археолог</p>
+            </div>
+            <div class="card"><img src="https://wallpaper.dog/large/20677357.jpg" style="width:100%">
+                <h3>Фрэнки</h3>
+                <p>Плотник</p>
+            </div>
+            <div class="card"><img src="https://wallpaper.dog/large/20605462.jpg" style="width:100%">
+                <h3>Брук</h3>
+                <p>Музыкант</p>
+            </div>
+            <div class="card"><img src="https://wallpaper.dog/large/20706318.jpg " style="width:100%">
+                <h3>Дзимбэй</h3>
+                <p>Рулевой</p>
+            </div>
+        </div>
+    </section>
+    <section>
+        <h2>Таблица персонажей</h2>
+
+        <table class="char-table" id="charTable">
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Роль</th>
+                    <th>Награда</th>
+                    <th>Мечта</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Монки D. Луффи</td>
+                    <td>Капитан</td>
+                    <td>3 000 000 000</td>
+                    <td>Стать королём пиратов</td>
+                </tr>
+                <tr>
+                    <td>Ророноа Зоро</td>
+                    <td>Мечник</td>
+                    <td>1 111 000 000</td>
+                    <td>Лучший мечник в мире</td>
+                </tr>
+                <tr>
+                    <td>Нами</td>
+                    <td>Навигатор</td>
+                    <td>366 000 000</td>
+                    <td>Нарисовать карту мира</td>
+                </tr>
+                <tr>
+                    <td>Санджи</td>
+                    <td>Повар</td>
+                    <td>1 032 000 000</td>
+                    <td>Найти All Blue</td>
+                </tr>
+                <tr>
+                    <td>Тони Тони Чоппер</td>
+                    <td>Доктор</td>
+                    <td>1 000</td>
+                    <td>Помогать людям</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <a name="about"></a>
+    <section>
+        <h2>О фан-клубе</h2>
+        <p>Сообщество поклонников One Piece, посвящённое миру пиратов, приключениям и свободе.</p>
+    </section>
+
+    <a name="ships"></a>
+    <section>
+        <div class="card"><img src="https://www.bing.com/images/blob?bcid=RL0ERu1mQUoJ5Zqw0WR8SP6dIcR7.....2I"
+                <h2>Корабли</h2>
+            <p>Going Merry, Thousand Sunny и другие легендарные суда.</p>
+    </section>
+
+    <a name="arcs"></a>
+    <section>
+        <h2>Арки</h2>
+        <p>🌊 East Blue
+
+            Начало пути Луффи. Формируется первая команда, победа над Арлонгом и выход в Гранд Лайн.</p>
+
+        <p> 🏜 Alabasta
+
+            Путешествие по Гранд Лайну. Борьба с организацией Барок Воркс и победа над Крокодайлом.</p>
+
+        <p>☁️ Skypiea
+
+            Приключение на небесных островах. Битва с Энелем и доказательство силы мечты.</p>
+
+        <p>🚢 Water 7
+
+            Раскол в команде. Спасение Робин, объявление войны Мировому Правительству.</p>
+
+        <p>🎃 Thriller Bark
+
+            Таинственный остров теней. Победа над Морией и присоединение Брука.</p>
+
+        <p>🔥 Summit War
+
+            Расставание команды. Импел Даун и война в Маринфорде, гибель Эйса.</p>
+
+        <p>🌊 Fish-Man Island
+
+            Возвращение после таймскипа. Конфликт людей и рыболюдей.</p>
+
+        <p>⚙️ Dressrosa
+
+            Союз с Ло. Падение Дофламинго и рост влияния Луффи.</p>
+
+        <p>🐘 Zou
+
+            Остров минков. Тайны Понеглифов и путь к One Piece.</p>
+
+        <p>🍰 Whole Cake Island
+
+            Спасение Санджи. Противостояние Ёнко Биг Мам.</p>
+
+        <p>🏯 Wano
+
+            Битва с Кайдо. Пробуждение силы Ники и новая эра пиратов.</p>
+
+        <p>🧠 Egghead
+
+            Финальная сага. Вегапанк и раскрытие тайн мира.</p>
+    </section>
+
+    <a name="music"></a>
+    <section>
+        <h2>Музыка One Piece</h2>
+        <p>Опенинги, эндинги и саундтреки.Как стало типичным длительные, ориентированных на молодежь аниме, One Piece
+            прошел через длинный ряд тематических песен в исполнении популярных артистов, с момента своего дебюта на
+            телевидении. Хотя в исполнении популярных певцов и групп, наиболее словно написаны специально для шоу, так
+            как практически все они ссылаются на сокровища, на море или кораблей в некотором роде. По состоянию на 19
+            января 2014 года, 17 тем опинингов, 18 регулярных эндингах и ряд кино — и специальных эндингов. Диски
+            саундтреков, выпущенные в Японии также включать большое количество "изображение песен», основанных на
+            сериале, выполнен ни по актерский состав персонажа или тематические композиции художников. Это "One Piece
+            Rap" (как это печально известных) держит музыка в основном же в течение каждого из эпизодов (с одной или
+            двумя изменения тут и там с каждого нового члена экипажа). Во время шоу, наблюдается также узнаваемый
+            воспроизведения музыки в фоновом режиме</p>
+    </section>
+
+    <!-- ===== ГАЛЕРЕЯ ===== -->
+    <a name="gallery"></a>
+    <section>
+        <h2>Галерея</h2>
+        <div id="slider">
+            <img src="https://getwallpapers.com/wallpaper/full/7/3/d/371830.jpg">
+            <img src="https://wallpaper.dog/large/20692270.jpg">
+            <img src="https://wallpaper.dog/large/20692255.jpg">
+            <img src="https://wallpaper.dog/large/20692305.jpg">
+            <img src="https://wallpaper.dog/large/20692320.jpg">
+        </div>
+    </section>
+    <!-- ===== Кнопка вступить в клуб ===== -->
+    <div style="text-align:center; margin:40px 0;">
+        <a href="опрос.html" class="link-button">Вступить в клуб</a>
+    </div>
+
+
+
+
+    <script>
+        /* ===== логотип ===== */
+        const c = document.getElementById("logo");
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        /* Логотип One Piece  */
+        ctx.fillStyle = "#020617";
+        ctx.fillRect(0, 0, 180, 60);
+
+        // Череп
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(30, 30, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Глаза
+        ctx.fillStyle = "#020617";
+        ctx.beginPath(); ctx.arc(25, 28, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(35, 28, 3, 0, Math.PI * 2); ctx.fill();
+
+        // Соломенная шляпа
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(14, 14, 32, 6);
+        ctx.fillStyle = "#ca8a04";
+        ctx.fillRect(14, 20, 32, 3);
+
+        // Текст
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 22px Segoe UI";
+        ctx.fillText("ONE PIECE", 60, 38);
+
+        /* ===== JS  ===== */
+        function changeText() {
+            const t = document.getElementById("introText");
+            t.innerHTML = "Мы любим пиратов и свободу!";
+            t.style.color = "#38bdf8";
+        }
+
+        function increaseText() {
+            document.body.style.fontSize = "18px";
+        }
+
+        function replaceForm() {
+            document.getElementById("formBlock").outerHTML = "<p style='color:#38bdf8'>Форма заменена!</p>";
+        }
+
+
+        const rows = document.querySelectorAll("#charTable tr");
+        for (let i = 1; i < rows.length; i++) {
+            rows[i].style.background = i % 2 == 0 ? "#020617" : "#020617";
+        }
+
+
+        let index = 0;
+        const slides = $("#slider img");
+        slides.eq(0).show();
+        setInterval(() => {
+            slides.eq(index).fadeOut(600);
+            index = (index + 1) % slides.length;
+            slides.eq(index).fadeIn(600);
+        }, 3000);
+    </script>
+
+</body>
+
+</html>
